@@ -13,6 +13,7 @@ import { AboutPage } from './pages/AboutPage';
 import { CaseStudyPage } from './pages/CaseStudyPage';
 import { LeadsPage } from './pages/LeadsPage';
 import { ThankYouPage } from './pages/ThankYouPage';
+import { AdminPage } from './pages/AdminPage';
 import { SplashLoader } from './components/SplashLoader';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -40,7 +41,38 @@ export default function App() {
   const isAbout = route === '/about';
   const isLeads = route === '/leads';
   const isThankYou = route === '/thankyou';
+  const isAdmin = route === '/admin';
   const caseSlug = route.startsWith('/work/') ? route.replace('/work/', '').replace(/\/$/, '') : null;
+
+  useEffect(() => {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  }, []);
+
+  useEffect(() => {
+    if (route.startsWith('/admin')) return;
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const connParts = conn
+      ? [
+          conn.effectiveType ? conn.effectiveType.toUpperCase() : null,
+          conn.downlink ? `${conn.downlink}Mbps` : null,
+          conn.rtt ? `${conn.rtt}ms` : null,
+        ].filter(Boolean)
+      : [];
+    const connectionType = connParts.length ? connParts.join(' · ') : navigator.onLine ? 'Online' : 'Offline';
+
+    fetch('/api/track', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        path: route,
+        referrer: document.referrer || 'Direct',
+        connectionType,
+      }),
+      keepalive: true,
+    }).catch(() => {});
+  }, [route]);
 
   useEffect(() => {
     const onPop = () => {
@@ -374,6 +406,10 @@ export default function App() {
       el.scrollIntoView({ behavior: 'smooth' });
     }
   };
+
+  if (isAdmin) {
+    return <AdminPage />;
+  }
 
   return (
     <>

@@ -1,9 +1,13 @@
-import { getPool, ensureVisitorsTable } from './db.js';
+import { getPool, ensureVisitorsTable, isAdminAuthenticated } from './db.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') {
     res.setHeader('Allow', 'GET');
     return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  if (!isAdminAuthenticated(req)) {
+    return res.status(401).json({ ok: false, error: 'Unauthorized' });
   }
 
   try {

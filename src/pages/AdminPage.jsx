@@ -1,6 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 
 export function AdminPage() {
+  const [authState, setAuthState] = useState('checking'); // 'checking' | 'locked' | 'unlocked'
+  const [password, setPassword] = useState('');
+  const [authError, setAuthError] = useState('');
+  const [unlocking, setUnlocking] = useState(false);
+
   const [visitors, setVisitors] = useState([]);
   const [stats, setStats] = useState({ total: 0, unique_ips: 0, last_24h: 0 });
   const [loading, setLoading] = useState(true);
@@ -15,10 +20,17 @@ export function AdminPage() {
     if (isManual) setRefreshing(true);
     try {
       const res = await fetch('/api/visitors', { cache: 'no-store' });
+      if (res.status === 401) {
+        setAuthState('locked');
+        setLoading(false);
+        setRefreshing(false);
+        return;
+      }
       const data = await res.json();
       if (!res.ok || !data.ok) {
         throw new Error(data.error || 'Unable to load visitors');
       }
+      setAuthState('unlocked');
       setVisitors(data.visitors || []);
       setStats(data.stats || { total: 0, unique_ips: 0, last_24h: 0 });
       setError('');
@@ -44,13 +56,52 @@ export function AdminPage() {
     window.addEventListener('beforeinstallprompt', onBeforeInstall);
 
     loadVisitors(false);
-    const timer = setInterval(() => loadVisitors(false), 30000);
 
     return () => {
-      clearInterval(timer);
       window.removeEventListener('beforeinstallprompt', onBeforeInstall);
     };
   }, [loadVisitors]);
+
+  useEffect(() => {
+    if (authState !== 'unlocked') return undefined;
+    const timer = setInterval(() => loadVisitors(false), 30000);
+    return () => clearInterval(timer);
+  }, [authState, loadVisitors]);
+
+  const handleUnlock = async (e) => {
+    e.preventDefault();
+    if (!password.trim() || unlocking) return;
+    setUnlocking(true);
+    setAuthError('');
+
+    try {
+      const res = await fetch('/api/admin-login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        setAuthError(data.error || 'Incorrect password');
+        setUnlocking(false);
+        return;
+      }
+      setPassword('');
+      setLoading(true);
+      setAuthState('unlocked');
+      await loadVisitors(false);
+    } catch {
+      setAuthError('Unable to verify password');
+    } finally {
+      setUnlocking(false);
+    }
+  };
+
+  const handleLock = async () => {
+    await fetch('/api/admin-login', { method: 'DELETE' }).catch(() => {});
+    setVisitors([]);
+    setAuthState('locked');
+  };
 
   const handleInstall = async () => {
     if (!installPrompt) return;
@@ -78,6 +129,55 @@ export function AdminPage() {
     });
   }, [visitors, query, countryFilter]);
 
+  if (authState === 'checking') {
+    return (
+      <div className="admin-shell admin-lock-shell">
+        <div className="admin-lock-card">
+          <div className="admin-eyebrow">FOUR46</div>
+          <h1 className="admin-lock-title">Admin</h1>
+          <p className="admin-lock-sub">Checking access</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (authState === 'locked') {
+    return (
+      <div className="admin-shell admin-lock-shell">
+        <form className="admin-lock-card" onSubmit={handleUnlock}>
+          <div className="admin-eyebrow">FOUR46</div>
+          <h1 className="admin-lock-title">Admin</h1>
+          <p className="admin-lock-sub">Enter your password to view live traffic.</p>
+
+          <input
+            type="password"
+            className="admin-lock-input"
+            placeholder="Password"
+            autoComplete="current-password"
+            autoFocus
+            value={password}
+            onChange={(e) => {
+              setPassword(e.target.value);
+              if (authError) setAuthError('');
+            }}
+          />
+
+          {authError && <div className="admin-lock-error">{authError}</div>}
+
+          <button type="submit" className="admin-lock-btn" disabled={unlocking}>
+            {unlocking ? 'Unlocking' : 'Unlock'}
+          </button>
+
+          {!isStandalone && installPrompt && (
+            <button type="button" className="admin-lock-install" onClick={handleInstall}>
+              Install App
+            </button>
+          )}
+        </form>
+      </div>
+    );
+  }
+
   return (
     <div className="admin-shell">
       <header className="admin-header">
@@ -99,6 +199,9 @@ export function AdminPage() {
               disabled={refreshing}
             >
               {refreshing ? 'Updating' : 'Refresh'}
+            </button>
+            <button type="button" className="admin-btn" onClick={handleLock}>
+              Lock
             </button>
           </div>
         </div>

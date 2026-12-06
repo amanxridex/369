@@ -94,6 +94,7 @@ export function LeadsPage({ onNavigate }) {
   const containerRef = useRef(null);
   const [step, setStep] = useState(1);
   const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
 
   const [form, setForm] = useState({
     name: '',
@@ -204,41 +205,11 @@ export function LeadsPage({ onNavigate }) {
     }
   };
 
-  const buildWhatsAppUrl = () => {
-    const servicesText = form.services
-      .map((s) => (s === 'graphics-video' ? 'Graphics & Video' : 'Web / App Dev & Automation'))
-      .join(' + ');
-
-    const lines = [
-      '🔥 *NEW PROJECT BRIEF — FOUR46 STUDIO*',
-      '',
-      `*Name:* ${form.name}`,
-      `*Company / Brand:* ${form.company}`,
-      `*Phone:* ${form.countryCode} ${form.phone}`,
-      `*Email:* ${form.email}`,
-      `*Services:* ${servicesText}`,
-    ];
-
-    if (form.buildItems.length > 0) {
-      lines.push(`*Building:* ${form.buildItems.join(', ')}`);
-    }
-    if (form.crazyIdea.trim()) {
-      lines.push(`*Brief / Vision:* ${form.crazyIdea.trim()}`);
-    }
-    if (form.timeline) {
-      lines.push(`*Timeline:* ${form.timeline}`);
-    }
-    if (form.budget) {
-      lines.push(`*Budget:* ${form.budget}`);
-    }
-
-    return `https://wa.me/918360915532?text=${encodeURIComponent(lines.join('\n'))}`;
-  };
-
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!validateStep3()) return;
+    if (!validateStep3() || submitting) return;
 
+    setSubmitting(true);
     try {
       const existing = JSON.parse(localStorage.getItem('four46_leads_submissions') || '[]');
       existing.push({ ...form, submittedAt: new Date().toISOString() });
@@ -247,8 +218,18 @@ export function LeadsPage({ onNavigate }) {
       // Ignore storage quota errors
     }
 
-    const waUrl = buildWhatsAppUrl();
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
+    try {
+      await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      });
+    } catch {
+      // Proceed to receipt even if network/local dev lacks serverless endpoint
+    } finally {
+      setSubmitting(false);
+    }
+
     setStep(4);
   };
 
@@ -580,8 +561,8 @@ export function LeadsPage({ onNavigate }) {
               <button type="button" className="leads-back-btn" onClick={() => setStep(2)}>
                 ← Back
               </button>
-              <button type="submit" className="leads-submit-btn">
-                LAUNCH THIS BRIEF →
+              <button type="submit" className="leads-submit-btn" disabled={submitting}>
+                {submitting ? 'SENDING BRIEF...' : 'LAUNCH THIS BRIEF →'}
               </button>
             </div>
           </form>
@@ -640,14 +621,6 @@ export function LeadsPage({ onNavigate }) {
             </div>
 
             <div className="leads-thanks-actions leads-animate-in">
-              <a
-                href={buildWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="leads-submit-btn"
-              >
-                OPEN IN WHATSAPP →
-              </a>
               <MagneticButton variant="dark" onClick={() => onNavigate('/work')}>
                 Explore Our Work
               </MagneticButton>

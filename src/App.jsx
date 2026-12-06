@@ -12,6 +12,7 @@ import { WorkPage } from './pages/WorkPage';
 import { AboutPage } from './pages/AboutPage';
 import { CaseStudyPage } from './pages/CaseStudyPage';
 import { LeadsPage } from './pages/LeadsPage';
+import { ThankYouPage } from './pages/ThankYouPage';
 import { SplashLoader } from './components/SplashLoader';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -38,6 +39,7 @@ export default function App() {
   const isWork = route === '/work';
   const isAbout = route === '/about';
   const isLeads = route === '/leads';
+  const isThankYou = route === '/thankyou';
   const caseSlug = route.startsWith('/work/') ? route.replace('/work/', '').replace(/\/$/, '') : null;
 
   useEffect(() => {
@@ -385,8 +387,8 @@ export default function App() {
         />
       )}
 
-      {/* Fixed Navbar (hidden on case study hero and /leads which have their own top bar) */}
-      {!caseSlug && !isLeads && (
+      {/* Fixed Navbar (hidden on case study hero, /leads, and /thankyou which have their own top bar) */}
+      {!caseSlug && !isLeads && !isThankYou && (
         <header className="navbar">
           <div className="navbar-left">
             <a
@@ -498,6 +500,7 @@ export default function App() {
           {isWork && <WorkPage onNavigate={navigate} />}
           {isAbout && <AboutPage onOpenContact={() => setContactOpen(true)} />}
           {isLeads && <LeadsPage onNavigate={navigate} />}
+          {isThankYou && <ThankYouPage onNavigate={navigate} />}
           {caseSlug && <CaseStudyPage slug={caseSlug} onNavigate={navigate} />}
 
           {isHome && (

@@ -210,9 +210,13 @@ export function LeadsPage({ onNavigate }) {
     if (!validateStep3() || submitting) return;
 
     setSubmitting(true);
+    const receiptId = Math.floor(100000 + Math.random() * 900000);
+    const submission = { ...form, receiptId, submittedAt: new Date().toISOString() };
+
     try {
+      sessionStorage.setItem('four46_last_lead', JSON.stringify(submission));
       const existing = JSON.parse(localStorage.getItem('four46_leads_submissions') || '[]');
-      existing.push({ ...form, submittedAt: new Date().toISOString() });
+      existing.push(submission);
       localStorage.setItem('four46_leads_submissions', JSON.stringify(existing));
     } catch {
       // Ignore storage quota errors
@@ -246,12 +250,12 @@ export function LeadsPage({ onNavigate }) {
         }),
       });
     } catch {
-      // Proceed to receipt
+      // Proceed to thank you page
     } finally {
       setSubmitting(false);
     }
 
-    setStep(4);
+    onNavigate('/thankyou');
   };
 
   const resetForm = () => {

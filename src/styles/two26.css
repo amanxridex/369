@@ -388,13 +388,15 @@ button {
   z-index: 2;
   width: 100%;
   max-width: 1440px;
+  aspect-ratio: 16 / 9;
   margin-top: -10px;
   background-color: var(--blush);
 }
 
 .hero-video {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   display: block;
 }
 

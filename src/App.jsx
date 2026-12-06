@@ -567,6 +567,9 @@ export default function App() {
                 loop
                 muted
                 playsInline
+                onLoadedData={(e) => {
+                  e.currentTarget.play().catch(() => {});
+                }}
               />
             </div>
           </section>

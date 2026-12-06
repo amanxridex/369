@@ -204,6 +204,37 @@ export function LeadsPage({ onNavigate }) {
     }
   };
 
+  const buildWhatsAppUrl = () => {
+    const servicesText = form.services
+      .map((s) => (s === 'graphics-video' ? 'Graphics & Video' : 'Web / App Dev & Automation'))
+      .join(' + ');
+
+    const lines = [
+      '🔥 *NEW PROJECT BRIEF — FOUR46 STUDIO*',
+      '',
+      `*Name:* ${form.name}`,
+      `*Company / Brand:* ${form.company}`,
+      `*Phone:* ${form.countryCode} ${form.phone}`,
+      `*Email:* ${form.email}`,
+      `*Services:* ${servicesText}`,
+    ];
+
+    if (form.buildItems.length > 0) {
+      lines.push(`*Building:* ${form.buildItems.join(', ')}`);
+    }
+    if (form.crazyIdea.trim()) {
+      lines.push(`*Brief / Vision:* ${form.crazyIdea.trim()}`);
+    }
+    if (form.timeline) {
+      lines.push(`*Timeline:* ${form.timeline}`);
+    }
+    if (form.budget) {
+      lines.push(`*Budget:* ${form.budget}`);
+    }
+
+    return `https://wa.me/918360915532?text=${encodeURIComponent(lines.join('\n'))}`;
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!validateStep3()) return;
@@ -216,6 +247,8 @@ export function LeadsPage({ onNavigate }) {
       // Ignore storage quota errors
     }
 
+    const waUrl = buildWhatsAppUrl();
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
     setStep(4);
   };
 
@@ -607,6 +640,14 @@ export function LeadsPage({ onNavigate }) {
             </div>
 
             <div className="leads-thanks-actions leads-animate-in">
+              <a
+                href={buildWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="leads-submit-btn"
+              >
+                OPEN IN WHATSAPP →
+              </a>
               <MagneticButton variant="dark" onClick={() => onNavigate('/work')}>
                 Explore Our Work
               </MagneticButton>

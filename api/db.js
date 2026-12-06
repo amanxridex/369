@@ -46,6 +46,34 @@ export async function ensureVisitorsTable() {
   `);
 }
 
+export async function ensureGhostLeadsTable() {
+  const db = getPool();
+  await db.query(`
+    CREATE TABLE IF NOT EXISTS ghost_leads (
+      id SERIAL PRIMARY KEY,
+      session_id TEXT UNIQUE NOT NULL,
+      ip TEXT,
+      country TEXT,
+      city TEXT,
+      ist_time TEXT,
+      step INT DEFAULT 1,
+      name TEXT,
+      country_code TEXT,
+      phone TEXT,
+      email TEXT,
+      company TEXT,
+      services TEXT,
+      build_items TEXT,
+      crazy_idea TEXT,
+      timeline TEXT,
+      budget TEXT,
+      status TEXT DEFAULT 'ghost',
+      updated_at TIMESTAMPTZ DEFAULT NOW(),
+      created_at TIMESTAMPTZ DEFAULT NOW()
+    );
+  `);
+}
+
 export function hashPassword(password) {
   const salt = crypto.randomBytes(16).toString('hex');
   const derived = crypto.scryptSync(password, salt, 64).toString('hex');

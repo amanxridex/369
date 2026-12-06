@@ -95,6 +95,24 @@ export function LeadsPage({ onNavigate }) {
   const [step, setStep] = useState(1);
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
+  const submittedRef = useRef(false);
+  const sessionIdRef = useRef(null);
+
+  if (!sessionIdRef.current) {
+    try {
+      let sid = sessionStorage.getItem('four46_lead_session_id');
+      if (!sid) {
+        sid =
+          typeof crypto !== 'undefined' && crypto.randomUUID
+            ? crypto.randomUUID()
+            : `lead_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+        sessionStorage.setItem('four46_lead_session_id', sid);
+      }
+      sessionIdRef.current = sid;
+    } catch {
+      sessionIdRef.current = `lead_${Date.now()}`;
+    }
+  }
 
   const [form, setForm] = useState({
     name: '',
@@ -119,6 +137,60 @@ export function LeadsPage({ onNavigate }) {
     }, containerRef);
     return () => ctx.revert();
   }, [step]);
+
+  // Ghost lead capture: debounce every edit & flush via sendBeacon on tab leave
+  useEffect(() => {
+    if (submittedRef.current) return undefined;
+    const hasAnyData = Boolean(
+      form.name.trim() ||
+        form.phone.trim() ||
+        form.email.trim() ||
+        form.company.trim() ||
+        form.services.length > 0 ||
+        form.buildItems.length > 0 ||
+        form.crazyIdea.trim() ||
+        form.timeline ||
+        form.budget
+    );
+    if (!hasAnyData) return undefined;
+
+    const payload = JSON.stringify({
+      sessionId: sessionIdRef.current,
+      step,
+      status: 'ghost',
+      ...form,
+    });
+
+    const timer = setTimeout(() => {
+      fetch('/api/ghost-lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: payload,
+        keepalive: true,
+      }).catch(() => {});
+    }, 650);
+
+    const flushBeacon = () => {
+      if (submittedRef.current) return;
+      if (navigator.sendBeacon) {
+        const blob = new Blob([payload], { type: 'application/json' });
+        navigator.sendBeacon('/api/ghost-lead', blob);
+      }
+    };
+
+    const onVisChange = () => {
+      if (document.visibilityState === 'hidden') flushBeacon();
+    };
+
+    window.addEventListener('pagehide', flushBeacon);
+    document.addEventListener('visibilitychange', onVisChange);
+
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('pagehide', flushBeacon);
+      document.removeEventListener('visibilitychange', onVisChange);
+    };
+  }, [form, step]);
 
   const updateField = (key, value) => {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -210,10 +282,24 @@ export function LeadsPage({ onNavigate }) {
     if (!validateStep3() || submitting) return;
 
     setSubmitting(true);
+    submittedRef.current = true;
     const receiptId = Math.floor(100000 + Math.random() * 900000);
     const submission = { ...form, receiptId, submittedAt: new Date().toISOString() };
 
+    fetch('/api/ghost-lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        sessionId: sessionIdRef.current,
+        step: 3,
+        status: 'submitted',
+        ...form,
+      }),
+      keepalive: true,
+    }).catch(() => {});
+
     try {
+      sessionStorage.removeItem('four46_lead_session_id');
       sessionStorage.setItem('four46_last_lead', JSON.stringify(submission));
       const existing = JSON.parse(localStorage.getItem('four46_leads_submissions') || '[]');
       existing.push(submission);

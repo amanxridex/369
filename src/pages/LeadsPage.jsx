@@ -219,13 +219,34 @@ export function LeadsPage({ onNavigate }) {
     }
 
     try {
-      await fetch('/api/leads', {
+      const servicesText = form.services
+        .map((s) => (s === 'graphics-video' ? 'Graphics & Video' : 'Web / App Dev & Automation'))
+        .join(' + ');
+
+      await fetch('https://formsubmit.co/ajax/info@four46.space', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          _subject: `New Lead: ${form.name} (${form.company}) — Four46 Studio`,
+          _replyto: form.email,
+          _template: 'table',
+          _captcha: 'false',
+          Name: form.name,
+          Company: form.company,
+          Phone: `${form.countryCode} ${form.phone}`,
+          Email: form.email,
+          Services: servicesText || 'Not specified',
+          Building: form.buildItems.join(', ') || 'None selected',
+          Brief: form.crazyIdea.trim() || 'N/A',
+          Timeline: form.timeline || 'N/A',
+          Budget: form.budget || 'N/A',
+        }),
       });
     } catch {
-      // Proceed to receipt even if network/local dev lacks serverless endpoint
+      // Proceed to receipt
     } finally {
       setSubmitting(false);
     }

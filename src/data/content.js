@@ -182,7 +182,7 @@ export const TESTIMONIALS = [
   },
   {
     id: 'vlad',
-    headline: 'Working with Two26 is a bit like brainstorming ideas with your best friends',
+    headline: 'Working with Four46 is a bit like brainstorming ideas with your best friends',
     quote:
       "Always fun, always insightful, always constructive. It hardly feels like working, cause the whole process is always so smooth. That's what you get for getting the job done with cool creatives, I guess.",
     name: 'Vlad Belcin',
@@ -202,7 +202,7 @@ export const TESTIMONIALS = [
     id: 'monica',
     headline: 'Better than we imagined',
     quote:
-      "Working with Two26 on our brand identity was a great experience from start to finish. They're incredibly creative and thoughtful, but also easy to work with and genuinely invested in getting things right. They brought ideas we wouldn't have thought of ourselves and gave the brand a personality that really feels like us. You can tell they care about the work, but also about the people behind it.",
+      "Working with Four46 on our brand identity was a great experience from start to finish. They're incredibly creative and thoughtful, but also easy to work with and genuinely invested in getting things right. They brought ideas we wouldn't have thought of ourselves and gave the brand a personality that really feels like us. You can tell they care about the work, but also about the people behind it.",
     name: 'Monica Tantu',
     role: 'Co-Founder, Merci',
     avatar: '/assets/images/Monica.jpg',
@@ -248,6 +248,6 @@ export const FAQS = [
   },
   {
     q: 'What’s with all the cats?',
-    a: 'Those are Oreo and Oliver. They’re not technically employed by Two26, but they’ve somehow made it into the brand anyway. They mostly sleep through meetings and contribute very little creatively. We keep them around.',
+    a: 'Those are Oreo and Oliver. They’re not technically employed by Four46, but they’ve somehow made it into the brand anyway. They mostly sleep through meetings and contribute very little creatively. We keep them around.',
   },
 ];

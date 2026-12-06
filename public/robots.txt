@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://four46.space/sitemap.xml

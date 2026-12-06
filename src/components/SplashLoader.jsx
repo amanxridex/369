@@ -19,7 +19,8 @@ export function SplashLoader({ onComplete }) {
     const pathPinkBg = bgPaths[1];
 
     const logoSvg = logoWrap.querySelector('svg');
-    const logoPaths = logoSvg ? Array.from(logoSvg.querySelectorAll('path')) : [];
+    const pathRibbon = logoSvg ? logoSvg.querySelector('path') : null;
+    const letters = logoSvg ? Array.from(logoSvg.querySelectorAll('.loader-letter')) : [];
 
     const ctx = gsap.context(() => {
       // 1. Setup background wipe strokes (#FF5400 & #F9E2E1)
@@ -39,15 +40,7 @@ export function SplashLoader({ onComplete }) {
       // 2. Setup kinetic logo paths
       const logoTl = gsap.timeline({ delay: 0.15 }).timeScale(1.25);
 
-      if (logoPaths.length >= 6) {
-        const pathRibbon = logoPaths[0];
-        const letter2 = logoPaths[1];
-        const letter6 = logoPaths[2];
-        const pathW = logoPaths[3];
-        const letterT = logoPaths[4];
-        const letterO = logoPaths[5];
-        const letters = [letterT, letterO, letter2, letter6];
-
+      if (pathRibbon || letters.length > 0) {
         if (pathRibbon) {
           const len = pathRibbon.getTotalLength ? pathRibbon.getTotalLength() : 2500;
           pathRibbon.style.strokeLinecap = 'round';
@@ -59,20 +52,7 @@ export function SplashLoader({ onComplete }) {
           });
           logoTl
             .to(pathRibbon, { strokeWidth: 19, duration: 0.7, ease: 'power2.in' }, 0)
-            .to(pathRibbon, { strokeDashoffset: len * 0.55, duration: 1.3, ease: 'power1.inOut' }, 0);
-        }
-
-        if (pathW) {
-          const lenW = pathW.getTotalLength ? pathW.getTotalLength() : 800;
-          pathW.style.strokeLinecap = 'butt';
-          pathW.style.strokeLinejoin = 'miter';
-          gsap.set(pathW, { strokeDasharray: lenW, strokeDashoffset: lenW, strokeWidth: 19 });
-          logoTl.to(pathW, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.out' }, '-=0.45');
-        }
-
-        if (pathRibbon) {
-          const len = pathRibbon.getTotalLength ? pathRibbon.getTotalLength() : 2500;
-          logoTl
+            .to(pathRibbon, { strokeDashoffset: len * 0.55, duration: 1.3, ease: 'power1.inOut' }, 0)
             .to(pathRibbon, { strokeDashoffset: -len * 0.08, duration: 0.85, ease: 'power2.inOut' }, '-=0.45')
             .to(pathRibbon, { strokeWidth: 0, duration: 0.35, ease: 'power2.in' }, '-=0.4');
         }
@@ -92,9 +72,11 @@ export function SplashLoader({ onComplete }) {
           });
         });
 
-        logoTl
-          .to(letters, { scale: 1, rotation: 0, duration: 0.55, stagger: 0.09, ease: 'back.out(3)' }, '-=0.25')
-          .to(letters, { strokeWidth: 0, duration: 0.5, stagger: 0.09, ease: 'power1.in' }, '<');
+        if (letters.length > 0) {
+          logoTl
+            .to(letters, { scale: 1, rotation: 0, duration: 0.55, stagger: 0.08, ease: 'back.out(3)' }, '-=0.25')
+            .to(letters, { strokeWidth: 0, duration: 0.5, stagger: 0.08, ease: 'power1.in' }, '<');
+        }
       }
 
       // 3. Exit Sequence: Logo fades/shrinks -> Pink Wipe -> Orange Wipe

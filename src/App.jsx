@@ -414,7 +414,7 @@ export default function App() {
             <a
               href="/"
               className="brand-logo-link"
-              aria-label="Two26 Studio Home"
+              aria-label="Four46 Studio Home"
               onClick={(e) => {
                 e.preventDefault();
                 navigate('/');
@@ -517,7 +517,7 @@ export default function App() {
             <div className="hero-video-wrap">
               <video
                 className="hero-video"
-                src="/assets/videos/Hero_mp4.mp4"
+                src="/assets/videos/hero4_work.mp4"
                 autoPlay
                 loop
                 muted
@@ -727,8 +727,8 @@ export default function App() {
                 </MagneticButton>
                 <div style={{ marginTop: 28 }}>
                   <div className="footer-label">Email us</div>
-                  <a href="mailto:bogdan@two26.studio?subject=Hey%20Two26!" className="footer-link">
-                    bogdan@two26.studio
+                  <a href="mailto:info@four46.space?subject=Hey%20Four46!" className="footer-link">
+                    info@four46.space
                   </a>
                 </div>
               </div>
@@ -744,20 +744,15 @@ export default function App() {
               </div>
 
               <div className="footer-link-col">
-                <a href="https://www.instagram.com/two26_studio/" target="_blank" rel="noreferrer" className="footer-link">
-                  Instagram <span className="footer-arrow-icon" dangerouslySetInnerHTML={{ __html: SVGS.footerArrow }} />
-                </a>
-                <a href="#top" className="footer-link" onClick={(e) => e.preventDefault()}>
-                  Behance <span className="footer-arrow-icon" dangerouslySetInnerHTML={{ __html: SVGS.footerArrow }} />
-                </a>
-                <a href="https://www.linkedin.com/company/two26-studio/" target="_blank" rel="noreferrer" className="footer-link">
-                  LinkedIn <span className="footer-arrow-icon" dangerouslySetInnerHTML={{ __html: SVGS.footerArrow }} />
+                <div className="footer-label">Call us</div>
+                <a href="tel:8360915532" className="footer-link">
+                  8360915532
                 </a>
               </div>
             </div>
 
             <div className="footer-bottom-meta">
-              <div className="footer-copyright">© Copyright 2026 - Two26 Studio</div>
+              <div className="footer-copyright">© Copyright 2026 - Four46 Studio</div>
               <div>
                 Handmade by humans.
                 <br />
@@ -811,14 +806,14 @@ export default function App() {
             <div className="contact-info-col">
               <div>
                 <div className="footer-label">INQUIRIES &amp; COMMISSIONS</div>
-                <a href="mailto:bogdan@two26.studio?subject=Inquiries%20%26%20commissions" className="contact-email-link">
-                  bogdan@two26.studio
+                <a href="mailto:info@four46.space?subject=Inquiries%20%26%20commissions" className="contact-email-link">
+                  info@four46.space
                 </a>
               </div>
               <div>
                 <div className="footer-label">JOB APPLICATIONS</div>
-                <a href="mailto:diana@two26.studio?subject=Inquiries%20%26%20commissions" className="contact-email-link">
-                  diana@two26.studio
+                <a href="mailto:info@four46.space?subject=Job%20Applications" className="contact-email-link">
+                  info@four46.space
                 </a>
               </div>
               <img
@@ -830,11 +825,8 @@ export default function App() {
           </div>
 
           <div style={{ display: 'flex', gap: 16, fontSize: 14 }}>
-            <a href="https://www.linkedin.com/company/two26-studio/" target="_blank" rel="noreferrer">
-              LinkedIn ↗
-            </a>
-            <a href="https://www.instagram.com/two26_studio/" target="_blank" rel="noreferrer">
-              Instagram ↗
+            <a href="tel:8360915532">
+              8360915532 ↗
             </a>
           </div>
         </div>

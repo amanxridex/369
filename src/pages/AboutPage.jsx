@@ -146,7 +146,7 @@ export function AboutPage({ onOpenContact }) {
         <div className="about-hero-grid">
           <img src="/assets/images/about-hero.svg" alt="Bogdan and Diana illustrated" className="about-hero-svg" />
           <p className="about-hero-intro">
-            Founded in Bucharest by Bogdan and Diana Apalaghiei, Two26 brings together years of experience across
+            Founded in Bucharest by Bogdan and Diana Apalaghiei, Four46 brings together years of experience across
             advertising, branding and digital.
           </p>
         </div>
@@ -174,7 +174,7 @@ export function AboutPage({ onOpenContact }) {
           <div className="section-eyebrow">NOW WE’RE HERE</div>
           <h2 className="about-story-h2">Less size, more scope</h2>
           <p className="about-story-p">
-            We have grown, but not into a maze of departments. Instead, Two26 is a three-person core team, supported by
+            We have grown, but not into a maze of departments. Instead, Four46 is a three-person core team, supported by
             top notch collaborators whenever a project demands it. It means we can stay involved, move quickly and
             build the right team around each situation. We do not chase work for the sake of filling a portfolio. We like
             projects with a real challenge and people who care about getting it right.

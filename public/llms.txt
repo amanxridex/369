@@ -1,0 +1,30 @@
+# Four46 Studio
+
+> Independent branding, design, and digital product studio based in Ahmedabad, India.
+
+- Website: https://four46.space
+- Email: info@four46.space
+- Phone: +91 8360915532
+- Location: Ahmedabad, India
+- Hours: Monday–Friday, 10:00–17:00
+
+## Services
+- Brand Strategy & Positioning
+- Visual Identity & Logo Design
+- Web Design & Interactive Development
+- Packaging Design
+- 2D Animation & Motion Design
+- Art Direction & Editorial Design
+
+## Featured Projects
+- Sansons (https://sansons.in): Precision voltage stabilizers, ultra-isolation transformers & industrial power solutions.
+- Flux Theory (https://fluxtheory.in): Modern body-care & foaming shower essentials crafted for daily rituals.
+- Women's IP Alliance (https://womensipalliance.com): Global network empowering women leaders across intellectual property.
+- Zypl.ai (https://zypl.ai): Synthetic-data AI credit scoring & automated lending intelligence for banks.
+- Awery (https://awery.aero): End-to-end ERP & digital cargo operations platform for global aviation.
+- Clay (https://clay.com): AI-powered data enrichment & outbound growth workflows for revenue teams.
+- Encore (https://encore.dev): Type-safe backend framework & automated cloud infrastructure platform.
+- Growdash (https://growdash.io): AI delivery growth & analytics platform unifying third-party food apps.
+- PocketBase (https://pocketbase.io): Open-source Go backend in one file with realtime DB, auth & storage.
+- Toteme (https://toteme.com): Stockholm-based luxury fashion house defined by refined minimalist tailoring.
+- SSENSE (https://ssense.com): Global luxury & independent designer fashion, culture & editorial platform.

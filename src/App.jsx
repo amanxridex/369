@@ -88,7 +88,8 @@ export default function App() {
 
     const tickerFn = (time) => lenis.raf(time * 1000);
     gsap.ticker.add(tickerFn);
-    gsap.ticker.lagSmoothing(0);
+    gsap.ticker.lagSmoothing(500, 33);
+    ScrollTrigger.config({ ignoreMobileResize: true });
 
     const ctx = gsap.context(() => {
       // 1. Hero Entrance & Curved Marquee Draw (guaranteed completion once splash ends)
@@ -759,9 +760,9 @@ export default function App() {
                 Well, digitally
               </div>
               <div>
-                Bucharest,
+                Ahmedabad,
                 <br />
-                Romania
+                India
               </div>
             </div>
 

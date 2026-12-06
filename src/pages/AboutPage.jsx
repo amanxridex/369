@@ -146,7 +146,7 @@ export function AboutPage({ onOpenContact }) {
         <div className="about-hero-grid">
           <img src="/assets/images/about-hero.svg" alt="Bogdan and Diana illustrated" className="about-hero-svg" />
           <p className="about-hero-intro">
-            Founded in Bucharest by Bogdan and Diana Apalaghiei, Four46 brings together years of experience across
+            Founded in Ahmedabad by Bogdan and Diana Apalaghiei, Four46 brings together years of experience across
             advertising, branding and digital.
           </p>
         </div>

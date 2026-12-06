@@ -561,6 +561,8 @@ export default function App() {
               <video
                 className="hero-video"
                 src="/assets/videos/hero4_work.mp4"
+                preload="auto"
+                fetchPriority="high"
                 autoPlay
                 loop
                 muted
